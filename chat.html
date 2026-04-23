@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClearYourRate.ai — Chat</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SIDEBAR BACKDROP (mobile) -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<div class="app-wrap">
+
+  <!-- ── SIDEBAR ─────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Chat navigation">
+
+    <div class="sb-head">
+      <a class="logo" href="index.html" aria-label="ClearYourRate home">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="6.5" cy="7" r="2.2" fill="#22c55e"/>
+            <circle cx="11.5" cy="7" r="2.2" fill="#22c55e"/>
+            <path d="M4 11.5 Q9 15.5 14 11.5" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        ClearYourRate<span class="logo-dot">.ai</span>
+      </a>
+      <button class="sb-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <path d="M2 4h11M2 7.5h11M2 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <button class="new-chat-btn" onclick="newChat()">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+        <path d="M6.5 1v11M1 6.5h11" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      New comparison
+    </button>
+
+    <!-- NICHE SELECTOR -->
+    <div class="niche-wrap">
+      <span class="niche-label">Category</span>
+      <div class="niche-grid" role="group" aria-label="Select comparison category">
+        <button class="niche-btn active" data-niche="insurance" onclick="setNiche(this)" aria-pressed="true">
+          <span class="niche-icon" aria-hidden="true">🚗</span> Insurance
+        </button>
+        <button class="niche-btn" data-niche="cards" onclick="setNiche(this)" aria-pressed="false">
+          <span class="niche-icon" aria-hidden="true">💳</span> Credit cards
+        </button>
+        <button class="niche-btn" data-niche="loans" onclick="setNiche(this)" aria-pressed="false">
+          <span class="niche-icon" aria-hidden="true">💰</span> Loans
+        </button>
+        <button class="niche-btn" data-niche="mortgage" onclick="setNiche(this)" aria-pressed="false">
+          <span class="niche-icon" aria-hidden="true">🏠</span> Mortgage
+        </button>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="history-wrap" role="list" aria-label="Chat history">
+      <div class="history-section">Today</div>
+      <button class="history-item active" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>Car insurance comparison
+      </button>
+      <button class="history-item" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>Chase Sapphire vs Amex
+      </button>
+      <div class="history-section">Yesterday</div>
+      <button class="history-item" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>SoFi personal loan rates
+      </button>
+      <button class="history-item" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>Mortgage refi options
+      </button>
+      <button class="history-item" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>State Farm vs Progressive
+      </button>
+      <div class="history-section">This week</div>
+      <button class="history-item" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>Renters insurance NY
+      </button>
+      <button class="history-item" role="listitem" onclick="loadChat(this)">
+        <div class="history-dot" aria-hidden="true"></div>Auto loan pre-approval
+      </button>
+    </div>
+
+    <!-- USER -->
+    <div class="sb-bottom">
+      <button class="user-row" onclick="openSettings()" style="width:100%;border:none;background:none;text-align:left">
+        <div class="user-avatar" aria-hidden="true" id="user-initials">J</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Jake Morrison</div>
+          <div class="user-plan">Free plan</div>
+        </div>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" style="color:var(--ink3);flex-shrink:0">
+          <path d="M5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ─────────────────────────────────────── -->
+  <main class="chat-main" role="main">
+
+    <!-- TOP BAR -->
+    <div class="chat-topbar">
+      <div class="topbar-left">
+        <button class="sb-toggle" id="mobile-sb-btn" style="display:none" onclick="toggleSidebar()" aria-label="Open sidebar">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M2 4h11M2 7.5h11M2 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="model-badge" onclick="showModelPicker()">
+          <div class="model-dot" aria-hidden="true"></div>
+          Claude Sonnet 4
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="niche-label-top" id="topbar-niche" aria-live="polite">🚗 Car insurance</span>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" onclick="shareChat()" aria-label="Share conversation">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <circle cx="11" cy="2.5" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="11" cy="11.5" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="3"  cy="7"   r="1.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M4.4 6.2l5.1-2.8M4.4 7.8l5.1 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="btn btn-green-solid" style="font-size:12px;padding:6px 14px" onclick="openUpgrade()">Upgrade</button>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="messages-wrap" id="messages-wrap" role="log" aria-live="polite" aria-label="Conversation">
+      <!-- WELCOME STATE -->
+      <div class="messages-inner">
+        <div class="welcome-state" id="welcome-state">
+          <div class="welcome-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 18 18" fill="none">
+              <circle cx="6.5" cy="7" r="2.2" fill="#22c55e"/>
+              <circle cx="11.5" cy="7" r="2.2" fill="#22c55e"/>
+              <path d="M4 11.5 Q9 15.5 14 11.5" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <h1 class="welcome-title">Clear your <em>rate</em>.</h1>
+          <p class="welcome-sub">Tell me what you're paying now. I'll compare 47+ providers and find you a better deal — no forms, no spam calls, no catch.</p>
+          <div class="starter-grid" role="list">
+            <button class="starter-card" role="listitem" onclick="useStarter('insurance')">
+              <div class="starter-icon" aria-hidden="true">🚗</div>
+              <div class="starter-title">Compare car insurance</div>
+              <div class="starter-desc">Find a better rate in 60 sec</div>
+            </button>
+            <button class="starter-card" role="listitem" onclick="useStarter('cards')">
+              <div class="starter-icon" aria-hidden="true">💳</div>
+              <div class="starter-title">Find a credit card</div>
+              <div class="starter-desc">Match to your spending habits</div>
+            </button>
+            <button class="starter-card" role="listitem" onclick="useStarter('loans')">
+              <div class="starter-icon" aria-hidden="true">💰</div>
+              <div class="starter-title">Check loan rates</div>
+              <div class="starter-desc">Soft check only — no credit hit</div>
+            </button>
+            <button class="starter-card" role="listitem" onclick="useStarter('mortgage')">
+              <div class="starter-icon" aria-hidden="true">🏠</div>
+              <div class="starter-title">Mortgage comparison</div>
+              <div class="starter-desc">Compare 15+ lenders instantly</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- MESSAGES INJECTED HERE -->
+        <div id="messages-list" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="chat-input-area">
+      <div class="chat-input-inner">
+        <div class="chat-input-box">
+          <div class="chat-input-top">
+            <label for="chat-input" class="sr-only">Type your message</label>
+            <textarea
+              class="chat-textarea-app"
+              id="chat-input"
+              rows="1"
+              placeholder="What are you paying now? Tell me anything…"
+              oninput="autoResize(this); toggleSend()"
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
+            ></textarea>
+            <button class="app-send-btn" id="app-send-btn" onclick="sendMessage()" disabled aria-label="Send message">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                <path d="M6.5 12V1M1 6.5l5.5-5.5 5.5 5.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="chat-input-chips" role="group" aria-label="Select category">
+            <button class="chip green-active" data-chip="insurance" onclick="selectChip(this,'insurance')" aria-pressed="true">🚗 Insurance</button>
+            <button class="chip" data-chip="cards"     onclick="selectChip(this,'cards')"     aria-pressed="false">💳 Credit cards</button>
+            <button class="chip" data-chip="loans"     onclick="selectChip(this,'loans')"     aria-pressed="false">💰 Loans</button>
+            <button class="chip" data-chip="mortgage"  onclick="selectChip(this,'mortgage')"  aria-pressed="false">🏠 Mortgage</button>
+          </div>
+        </div>
+        <p class="chat-disclaimer">Free forever · No spam · Data never sold · Results in ~60 seconds</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── SCRIPTS ─────────────────────────────────────── -->
+<script src="chat.js"></script>
+
+</body>
+</html>

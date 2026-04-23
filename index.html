@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI compares 47 insurance and finance providers in 60 seconds. No forms. No spam calls. Free forever.">
+  <title>ClearYourRate.ai — Clear your rate.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav class="lp-nav">
+  <a class="logo" href="index.html">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <circle cx="6.5" cy="7" r="2.2" fill="#22c55e"/>
+        <circle cx="11.5" cy="7" r="2.2" fill="#22c55e"/>
+        <path d="M4 11.5 Q9 15.5 14 11.5" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    ClearYourRate<span class="logo-dot">.ai</span>
+  </a>
+  <div class="lp-nav-right">
+    <button class="btn btn-green" id="nav-alerts-btn">🔔 Get alerts</button>
+    <button class="btn" id="nav-signin-btn">Sign in</button>
+  </div>
+</nav>
+
+<!-- ── LIVE BANNER ───────────────────────────────── -->
+<div class="banner" role="status" aria-live="polite">
+  <div class="banner-dot" aria-hidden="true"></div>
+  <span class="banner-text">
+    <span class="banner-num" id="live-count">3,241</span> people cleared their rate today &nbsp;·&nbsp; avg saving $461
+  </span>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section class="lp-hero" aria-labelledby="hero-heading">
+  <h1 class="lp-hero-h1" id="hero-heading">
+    Clear your rate.<br><em>Save more</em> on everything.
+  </h1>
+  <p class="lp-hero-sub">
+    AI compares 47 providers in 60 seconds.<br>
+    No forms. No spam calls. Free forever.
+  </p>
+</section>
+
+<!-- ── CHAT INPUT ─────────────────────────────────── -->
+<div class="chat-outer">
+  <div class="chat-box">
+    <label for="main-input" class="sr-only">Ask ClearYourRate anything</label>
+    <textarea
+      class="chat-textarea"
+      id="main-input"
+      rows="1"
+      placeholder=""
+      aria-label="Compare insurance, credit cards, loans or mortgage rates"
+      oninput="autoResize(this); toggleSend()"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleSubmit()}"
+    ></textarea>
+    <div class="chat-bottom">
+      <div class="chat-chips" role="group" aria-label="Select category">
+        <button class="chip active" onclick="selectChip(this,'insurance')" aria-pressed="true">Car insurance</button>
+        <button class="chip" onclick="selectChip(this,'cards')" aria-pressed="false">Credit cards</button>
+        <button class="chip" onclick="selectChip(this,'loans')" aria-pressed="false">Personal loans</button>
+        <button class="chip" onclick="selectChip(this,'mortgage')" aria-pressed="false">Mortgage rates</button>
+      </div>
+      <button class="send-btn" id="send-btn" onclick="handleSubmit()" disabled aria-label="Compare rates">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M7 12V2M2 7l5-5 5 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT PILL -->
+<div style="max-width:660px;margin:10px auto 0;padding:0 20px;display:flex;justify-content:flex-end">
+  <button class="btn btn-green" id="alert-pill-btn">🔔 Get rate alerts</button>
+</div>
+
+<!-- ── PROOF ──────────────────────────────────────── -->
+<div class="proof-row" style="max-width:660px;margin:44px auto 0;padding:0 20px">
+  <div class="proof-item"><div class="proof-dot"></div>No spam calls — ever</div>
+  <div class="proof-item"><div class="proof-dot"></div>47 providers compared</div>
+  <div class="proof-item"><div class="proof-dot"></div>Average saving $1,840/yr</div>
+  <div class="proof-item"><div class="proof-dot"></div>Free forever</div>
+</div>
+
+<!-- ── RESULTS ────────────────────────────────────── -->
+<section class="chat-outer" id="results-section" style="margin-top:44px;display:none" aria-live="polite">
+  <div class="saving-card">
+    <div>
+      <div class="saving-label">Your potential saving</div>
+      <div class="saving-num" id="saving-num">$1,296</div>
+      <div class="saving-sub" id="saving-sub">per year · same coverage</div>
+    </div>
+    <div class="saving-detail" id="saving-detail"></div>
+  </div>
+  <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:10px" id="results-label">Best quotes for you</p>
+  <div id="results-grid"></div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────── -->
+<section class="section" style="max-width:var(--content-max);margin:88px auto 0;padding:0 32px" aria-labelledby="testimonials-heading">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap;gap:8px">
+    <div>
+      <h2 class="section-title" id="testimonials-heading">People who stopped overpaying</h2>
+      <p class="section-sub" style="margin-bottom:0">Real savings. Real people. No spam calls.</p>
+    </div>
+    <div style="font-size:13px;color:var(--ink2)">★ 4.9 · 2,400+ comparisons</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px" id="testimonials-grid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- ── COMPARISON ─────────────────────────────────── -->
+<section style="max-width:var(--content-max);margin:88px auto 0;padding:0 32px" aria-labelledby="compare-heading">
+  <h2 class="section-title" id="compare-heading">ClearYourRate vs everyone else</h2>
+  <p class="section-sub">See why people switch from the old way.</p>
+  <div class="compare-tabs" role="tablist">
+    <button class="compare-tab active" role="tab" aria-selected="true" onclick="switchCompare(this,'everquote')">vs EverQuote</button>
+    <button class="compare-tab" role="tab" aria-selected="false" onclick="switchCompare(this,'nerdwallet')">vs NerdWallet</button>
+    <button class="compare-tab" role="tab" aria-selected="false" onclick="switchCompare(this,'lendingtree')">vs LendingTree</button>
+    <button class="compare-tab" role="tab" aria-selected="false" onclick="switchCompare(this,'creditkarma')">vs Credit Karma</button>
+  </div>
+  <div class="compare-grid" id="compare-grid"></div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────── -->
+<section style="max-width:680px;margin:88px auto 0;padding:0 32px" aria-labelledby="faq-heading">
+  <h2 class="section-title" id="faq-heading">Common questions</h2>
+  <p class="section-sub">Everything you need to know before you start.</p>
+  <div id="faq-list"></div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">
+          <div style="width:22px;height:22px;border-radius:5px;background:#1a1a1a;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="6.5" cy="7" r="2.2" fill="#22c55e"/>
+              <circle cx="11.5" cy="7" r="2.2" fill="#22c55e"/>
+              <path d="M4 11.5 Q9 15.5 14 11.5" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          ClearYourRate<span style="color:#22c55e;font-size:11px;font-family:var(--font-sans)">.ai</span>
+        </div>
+        <p class="footer-brand-sub">AI compares 47 providers in 60 seconds. No forms, no spam, no catch. Free forever.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Compare</div>
+        <a class="footer-link" href="#">Car insurance</a>
+        <a class="footer-link" href="#">Credit cards</a>
+        <a class="footer-link" href="#">Personal loans</a>
+        <a class="footer-link" href="#">Mortgage rates</a>
+        <a class="footer-link" href="#">Savings accounts</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <a class="footer-link" href="#">How it works</a>
+        <a class="footer-link" href="#">How we make money</a>
+        <a class="footer-link" href="#">Our providers</a>
+        <a class="footer-link" href="#">Careers</a>
+        <a class="footer-link" href="#">Press</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <a class="footer-link" href="#">Privacy policy</a>
+        <a class="footer-link" href="#">Terms of service</a>
+        <a class="footer-link" href="#">Cookie policy</a>
+        <a class="footer-link" href="#">Delete my data</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">© 2026 ClearYourRate.ai · Not a licensed insurance agent. Results are estimates based on information provided.</p>
+      <div class="footer-trust">
+        <div class="footer-trust-item"><div class="footer-trust-icon">✓</div>No spam calls</div>
+        <div class="footer-trust-item"><div class="footer-trust-icon">✓</div>Data never sold</div>
+        <div class="footer-trust-item"><div class="footer-trust-icon">✓</div>Free forever</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── AUTH MODAL ─────────────────────────────────── -->
+<div class="overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h2 class="modal-title" id="modal-title">Save your results</h2>
+    <p class="modal-sub" id="modal-sub">Sign in to save comparisons, get renewal alerts and track your savings over time.</p>
+
+    <button class="modal-btn primary" onclick="signInWith('google')">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M14.5 7.67c0-.53-.05-1.05-.13-1.54H7.5v2.91h3.95a3.38 3.38 0 0 1-1.46 2.21v1.84h2.37C13.6 11.9 14.5 9.97 14.5 7.67z" fill="#4285F4"/>
+        <path d="M7.5 15c1.99 0 3.66-.66 4.88-1.79l-2.37-1.84c-.66.44-1.5.7-2.51.7-1.93 0-3.56-1.3-4.14-3.05H.9v1.85A7.5 7.5 0 0 0 7.5 15z" fill="#34A853"/>
+        <path d="M3.36 9.02A4.52 4.52 0 0 1 3.12 7.5c0-.53.1-1.05.24-1.52V4.13H.9A7.5 7.5 0 0 0 0 7.5c0 1.21.29 2.35.9 3.37l2.46-1.85z" fill="#FBBC05"/>
+        <path d="M7.5 2.98c1.09 0 2.07.37 2.84 1.1L12.5 1.9A7.5 7.5 0 0 0 .9 4.13l2.46 1.85C3.94 4.27 5.57 2.98 7.5 2.98z" fill="#EA4335"/>
+      </svg>
+      Continue with Google
+    </button>
+    <button class="modal-btn" onclick="signInWith('apple')">Continue with Apple</button>
+    <div class="modal-divider">or</div>
+    <input class="modal-input" type="email" id="email-input" placeholder="Enter your email" autocomplete="email">
+    <button class="modal-btn" onclick="signInWithEmail()">Continue with email</button>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ────────────────────────────────────── -->
+<script src="landing.js"></script>
+
+</body>
+</html>
